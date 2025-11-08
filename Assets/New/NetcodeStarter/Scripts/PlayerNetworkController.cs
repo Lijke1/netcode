@@ -23,41 +23,51 @@ public class PlayerNetworkController : NetworkBehaviour
     {
         if (IsOwner)
         {
-            // przypinamy kamerę tylko do lokalnego gracza
             Camera.main.GetComponent<CameraOrbit>().SetTarget(transform);
         }
     }
 
     private void Update()
     {
-        if (!IsOwner) return;        // ✅ tylko właściciel steruje
-        if (!Application.isFocused) return;
+        // ✅ TYLKO właściciel może sterować, ale NIE wyłączamy całego skryptu!
+        if (!IsOwner) return;
 
         float hor = Input.GetAxisRaw("Horizontal");
         float ver = Input.GetAxisRaw("Vertical");
 
+        // Jeśli nie ma inputu — zatrzymaj
+        if (hor == 0f && ver == 0f)
+        {
+            ApplyGravity();
+            return;
+        }
+
         Transform cam = Camera.main.transform;
 
+        // Kierunek względem kamery (TPS movement)
         Vector3 forward = cam.forward;
         Vector3 right = cam.right;
-        forward.y = right.y = 0f;
+        forward.y = right.y = 0;
         forward.Normalize();
         right.Normalize();
 
         Vector3 direction = (forward * ver + right * hor).normalized;
 
-        if (direction.magnitude > 0.1f)
-        {
-            controller.Move(direction * moveSpeed * Time.deltaTime);
+        controller.Move(direction * moveSpeed * Time.deltaTime);
 
-            Quaternion targetRot = Quaternion.LookRotation(direction);
-            transform.rotation = Quaternion.Lerp(transform.rotation, targetRot, rotationSpeed * Time.deltaTime);
-        }
+        // Obrót postaci w kierunku ruchu
+        Quaternion targetRotation = Quaternion.LookRotation(direction);
+        transform.rotation = Quaternion.Lerp(transform.rotation, targetRotation, rotationSpeed * Time.deltaTime);
 
+        ApplyGravity();
+    }
+
+    void ApplyGravity()
+    {
         if (controller.isGrounded)
         {
             velocity.y = -2f;
-            if (Input.GetKeyDown(KeyCode.Space))
+            if (Input.GetButtonDown("Jump"))
                 velocity.y = jumpForce;
         }
 
