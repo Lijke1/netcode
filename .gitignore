@@ -1,0 +1,108 @@
+# ================
+# UNITY / GENERAL
+# ================
+
+[Ll]ibrary/
+[Tt]emp/
+[Oo]bj/
+[Bb]uild/
+[Bb]uilds/
+[Ll]ogs/
+[Mm]emoryCaptures/
+UserSettings/
+
+# Crash Reports
+sysinfo.txt
+
+# Unity Cloud build artifacts
+/[Bb]uild/
+
+# === Asset Store Tools ===
+/Assets/AssetStoreTools*
+
+# ================
+# OS / IDE
+# ================
+
+# Windows junk
+Thumbs.db
+Desktop.ini
+
+# Mac junk
+.DS_Store
+
+# VS / JetBrains
+.vscode/
+*.code-workspace
+*.user
+*.suo
+*.tmp
+*.userprefs
+*.csproj
+*.unityproj
+*.sln
+*.sln.*
+*.pidb
+*.booproj
+*.db
+*.db-wal
+*.db-shm
+
+# Rider
+.idea/
+*.DotSettings
+
+# Visual Studio cache
+.vs/
+
+# ================
+# UNITY COLLABORATE
+# ================
+# (nie wrzucać Collab)
+[Cc]ollab/
+# Plastic SCM
+.plastic/
+.plasticscm/
+
+# ================
+# CACHE / GENERATED
+# ================
+
+# Auto-generated backups
+*.bak
+*.orig
+*.old
+
+# Production
+*.stackdump
+
+# Lightmaps / GI Cache
+/[Aa]rtifacts/
+[Ll]ightingData.asset
+/[Aa]ssetSandbox/
+
+# Addressables / Streaming
+/[Ss]treamingAssets/aa/*
+!/[Ss]treamingAssets/aa.meta
+
+# ================
+# PLAYER / BUILD
+# ================
+*.apk
+*.aab
+*.xcodeproj
+*.xcworkspace
+*.ipa
+*.exe
+*.app
+*.zip
+
+# ================
+# TextMeshPro
+# ================
+/Assets/TextMesh Pro*/Resources/*
+
+# ================
+# GENERATED META — KEEP!
+# ================
+# Uwaga — NIE ignorujemy plików *.meta !
